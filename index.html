@@ -2046,14 +2046,6 @@
       .tcard {
         padding: 28px
       }
-
-      .n-link {
-        display: none
-      }
-
-      .hamburger {
-        display: flex
-      }
     }
 
     /* ── RESPONSIVE — MOBILE (<600px) ── */
@@ -2113,6 +2105,25 @@
 
       nav {
         padding: 12px 16px
+      }
+
+      .n-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+        border-radius: 7px
+      }
+
+      .n-name {
+        font-size: 15px
+      }
+
+      .n-tagline {
+        font-size: 9px
+      }
+
+      .n-logo {
+        gap: 8px
       }
 
       #demo-popup {
@@ -2655,21 +2666,9 @@
       </div>
     </a>
     <div class="n-right">
-      <a href="#features" class="n-link">Features</a>
-      <a href="#ai" class="n-link">AI Brain</a>
-      <a href="#how" class="n-link">How It Works</a>
       <a href="#" class="btn btn-p open-booking-form">📅 Book a Strategy Call</a>
-      <button class="hamburger" id="ham" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </nav>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#features" class="n-link">Features</a>
-    <a href="#ai" class="n-link">AI Brain</a>
-    <a href="#how" class="n-link">How It Works</a>
-    <a href="#" class="btn btn-p open-booking-form">📅 Book a Strategy Call</a>
-  </div>
 
   <!-- ═══ HERO ═══ -->
   <section class="hero" id="home">
@@ -3184,17 +3183,6 @@
     window.addEventListener('scroll', () => {
       document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
-
-    /* ─── HAMBURGER ─── */
-    const ham = document.getElementById('ham');
-    const mMenu = document.getElementById('mobile-menu');
-    ham.addEventListener('click', () => {
-      ham.classList.toggle('open');
-      mMenu.classList.toggle('open');
-    });
-    mMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      ham.classList.remove('open'); mMenu.classList.remove('open');
-    }));
 
     /* ─── SCROLL REVEAL ─── */
     const ro = new IntersectionObserver(entries => {
